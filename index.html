@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фотограф Иван Иванов | Портфолио</title>
+  <link type="image/x-icon" href="img/logo.png" rel="shortcut icon">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="img/logo.png" alt="Логотип фотографа" width="60">
+    </div>
+    <h1 class="site-title">Иван Иванов — фотограф</h1>
+    <nav>
+      <ul>
+        <li><a href="#about">О фотографе</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+        <li><a href="#contact">Связаться</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="slider-section">
+    <div class="slider-container">
+      <div class="slider">
+        <img src="img/slide1.jpg" alt="Работа 1" onclick="openFullscreenImage(this)">
+        <img src="img/slide2.jpg" alt="Работа 2" onclick="openFullscreenImage(this)">
+        <img src="img/slide3.jpg" alt="Работа 3" onclick="openFullscreenImage(this)">
+      </div>
+      <button class="prev-button" aria-label="Предыдущий слайд">&lt;</button>
+      <button class="next-button" aria-label="Следующий слайд">&gt;</button>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about-content">
+      <img src="img/photographer.jpg" alt="Фотограф" class="about-photo">
+      <div class="about-text">
+        <h2>О фотографе</h2>
+        <p>Привет! Меня зовут Иван. Я профессиональный фотограф с опытом более 10 лет. Специализируюсь на портретной, свадебной и репортажной съёмке.</p>
+        <p>Мой стиль — естественный свет, живые эмоции и внимание к деталям. Работаю в Санкт-Петербурге и готов к выездам в Ленинградскую область.</p>
+        <p>В каждой съёмке я стремлюсь рассказать историю через кадр. Давайте создадим что-то особенное вместе!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Галерея работ</h2>
+    <div class="gallery-grid">
+      <img src="img/gallery1.jpg" alt="Фото 1" onclick="openFullscreenImage(this)">
+      <img src="img/gallery2.jpg" alt="Фото 2" onclick="openFullscreenImage(this)">
+      <img src="img/gallery3.jpg" alt="Фото 3" onclick="openFullscreenImage(this)">
+      <img src="img/gallery4.jpg" alt="Фото 4" onclick="openFullscreenImage(this)">
+      <img src="img/gallery5.jpg" alt="Фото 5" onclick="openFullscreenImage(this)">
+      <img src="img/gallery6.jpg" alt="Фото 6" onclick="openFullscreenImage(this)">
+      <img src="img/gallery7.jpg" alt="Фото 6" onclick="openFullscreenImage(this)">
+      <img src="img/gallery8.jpg" alt="Фото 6" onclick="openFullscreenImage(this)">
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Связаться со мной</h2>
+    <form class="contact-form" action="https://formspree.io/f/mdezgdyy" method="POST">
+      <div>
+        <label>Имя <span>*</span></label>
+        <input type="text" name="name" required>
+      </div>
+      <div>
+        <label>Email или телефон <span>*</span></label>
+        <input type="text" name="contact" required>
+      </div>
+      <div>
+        <label>Сообщение</label>
+        <textarea name="message" rows="4"></textarea>
+      </div>
+      <button type="submit">Отправить</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="social-icons">
+      <a href="https://t.me/street_soull" target="_blank" class="social-icon"><img src="img/tg.png" alt="Telegram"></a>
+      <a href="https://vk.ru/fotograf_sanktpeterburg_ru" target="_blank" class="social-icon"><img src="img/vk.png" alt="VK"></a>
+      <a href="https://instagram.com/vlkd2photo.spb" target="_blank" class="social-icon"><img src="img/ig.png" alt="Instagram"></a>
+    </div>
+    <p>&copy; 2026 Иван Иванов. Все права защищены.</p>
+  </footer>
+
+  <div id="fullscreen-container" class="hidden">
+    <span class="close-button" onclick="closeFullscreenImage()">&times;</span>
+    <img src="" alt="Просмотр" id="fullscreen-image">
+  </div>
+
+  <button id="scrollToTopButton">Вверх</button>
+
+</body>
+</html>
