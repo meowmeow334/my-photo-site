@@ -34,6 +34,12 @@
       <button class="prev-button" aria-label="Предыдущий слайд">&lt;</button>
       <button class="next-button" aria-label="Следующий слайд">&gt;</button>
     </div>
+
+    <div class="slider-dots">
+      <button class="dot active" onclick="showSlide(0)">1</button>
+      <button class="dot" onclick="showSlide(1)">2</button>
+      <button class="dot" onclick="showSlide(2)">3</button>
+    </div>
   </section>
 
   <section id="about">
@@ -57,14 +63,14 @@
       <img src="img/gallery4.jpg" alt="Фото 4" onclick="openFullscreenImage(this)">
       <img src="img/gallery5.jpg" alt="Фото 5" onclick="openFullscreenImage(this)">
       <img src="img/gallery6.jpg" alt="Фото 6" onclick="openFullscreenImage(this)">
-      <img src="img/gallery7.jpg" alt="Фото 6" onclick="openFullscreenImage(this)">
-      <img src="img/gallery8.jpg" alt="Фото 6" onclick="openFullscreenImage(this)">
+      <img src="img/gallery7.jpg" alt="Фото 7" onclick="openFullscreenImage(this)">
+      <img src="img/gallery8.jpg" alt="Фото 8" onclick="openFullscreenImage(this)">
     </div>
   </section>
 
   <section id="contact">
     <h2>Связаться со мной</h2>
-    <form class="contact-form" action="https://formspree.io/f/mdezgdyy" method="POST">
+    <form class="contact-form" action="https://formspree.io/f/mdezgdyy" method="post">
       <div>
         <label>Имя <span>*</span></label>
         <input type="text" name="name" required>
@@ -77,6 +83,14 @@
         <label>Сообщение</label>
         <textarea name="message" rows="4"></textarea>
       </div>
+
+      <div class="captcha-box">
+        <label>Введите код с картинки <span>*</span></label>
+        <canvas id="captchaCanvas" width="140" height="45" title="Нажмите, чтобы обновить код"></canvas>
+        <input type="text" id="captchaInput" name="captcha" placeholder="Введите код" required>
+        <p class="captcha-error" id="captchaError"></p>
+      </div>
+
       <button type="submit">Отправить</button>
     </form>
   </section>
@@ -91,7 +105,6 @@
   </footer>
 
   <div id="fullscreen-container" class="hidden">
-    <span class="close-button" onclick="closeFullscreenImage()">&times;</span>
     <img src="" alt="Просмотр" id="fullscreen-image">
   </div>
 
