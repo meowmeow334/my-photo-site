@@ -3,6 +3,7 @@ const prevButton = document.querySelector('.prev-button');
 const nextButton = document.querySelector('.next-button');
 const slides = Array.from(slider.querySelectorAll('img'));
 const slideCount = slides.length;
+const dots = Array.from(document.querySelectorAll('.slider-dots .dot'));
 let slideIndex = 0;
 
 prevButton.addEventListener('click', showPreviousSlide);
@@ -18,27 +19,31 @@ function showNextSlide() {
   updateSlider();
 }
 
-function updateSlider() {
-  slider.style.transform = `translateX(-${slideIndex * 100}%)`;
+function showSlide(index) {
+  slideIndex = index;
+  updateSlider();
 }
 
-function openFullscreenImage(imgElement) {
-  const container = document.getElementById('fullscreen-container');
-  const fullscreenImg = document.getElementById('fullscreen-image');
-  fullscreenImg.src = imgElement.src;
-  container.classList.remove('hidden');
+function updateSlider() {
+  slider.style.transform = `translateX(-${slideIndex * 100}%)`;
+  dots.forEach((dot, index) => {
+    dot.classList.toggle('active', index === slideIndex);
+  });
+}
+
+const fullscreenContainer = document.getElementById('fullscreen-container');
+const fullscreenImage = document.getElementById('fullscreen-image');
+
+function openFullscreenImage(element) {
+  fullscreenImage.src = element.src;
+  fullscreenContainer.classList.remove('hidden');
 }
 
 function closeFullscreenImage() {
-  const container = document.getElementById('fullscreen-container');
-  container.classList.add('hidden');
+  fullscreenContainer.classList.add('hidden');
 }
 
-document.getElementById('fullscreen-container').addEventListener('click', function(e) {
-  if (e.target === this) {
-    closeFullscreenImage();
-  }
-});
+fullscreenContainer.addEventListener('click', closeFullscreenImage);
 
 const scrollToTopButton = document.getElementById('scrollToTopButton');
 
@@ -52,4 +57,59 @@ window.addEventListener('scroll', () => {
 
 scrollToTopButton.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+const captchaCanvas = document.getElementById('captchaCanvas');
+const captchaInput = document.getElementById('captchaInput');
+const captchaError = document.getElementById('captchaError');
+const contactForm = document.querySelector('.contact-form');
+let captchaValue = '';
+
+function generateCaptcha() {
+  const ctx = captchaCanvas.getContext('2d');
+  const chars = '0123456789';
+  captchaValue = '';
+
+  for (let i = 0; i < 4; i++) {
+    captchaValue += chars[Math.floor(Math.random() * chars.length)];
+  }
+
+  ctx.fillStyle = '#f2f2f2';
+  ctx.fillRect(0, 0, captchaCanvas.width, captchaCanvas.height);
+
+  for (let i = 0; i < 30; i++) {
+    ctx.strokeStyle = `rgba(${Math.random() * 200}, ${Math.random() * 200}, ${Math.random() * 200}, 0.5)`;
+    ctx.beginPath();
+    ctx.moveTo(Math.random() * captchaCanvas.width, Math.random() * captchaCanvas.height);
+    ctx.lineTo(Math.random() * captchaCanvas.width, Math.random() * captchaCanvas.height);
+    ctx.stroke();
+  }
+
+  ctx.font = 'bold 26px Arial';
+  ctx.fillStyle = '#333';
+  ctx.textBaseline = 'middle';
+
+  for (let i = 0; i < captchaValue.length; i++) {
+    ctx.save();
+    const x = 20 + i * 28;
+    const y = captchaCanvas.height / 2 + (Math.random() * 6 - 3);
+    ctx.translate(x, y);
+    ctx.rotate((Math.random() - 0.5) * 0.3);
+    ctx.fillText(captchaValue[i], 0, 0);
+    ctx.restore();
+  }
+}
+
+generateCaptcha();
+captchaCanvas.addEventListener('click', generateCaptcha);
+
+contactForm.addEventListener('submit', function (e) {
+  if (captchaInput.value.trim() !== captchaValue) {
+    e.preventDefault();
+    captchaError.textContent = 'Неверный код с картинки';
+    captchaInput.value = '';
+    generateCaptcha();
+  } else {
+    captchaError.textContent = '';
+  }
 });
